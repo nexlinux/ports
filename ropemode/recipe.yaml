@@ -1,0 +1,11 @@
+name: ropemode
+version: 0.6.1
+source:
+  url: https://github.com/python-rope/ropemode/archive/0.6.1.tar.gz
+build:
+- pip install . --root=$DESTDIR --prefix=$PREFIX
+depends:
+  build:
+  - rope
+  runtime:
+  - rope

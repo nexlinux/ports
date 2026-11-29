@@ -1,0 +1,17 @@
+name: dnsviz
+version: 0.11.2
+source:
+  url: https://github.com/dnsviz/dnsviz/releases/download/v0.11.2/dnsviz-0.11.2.tar.gz
+build:
+- pip install . --root=$DESTDIR --prefix=$PREFIX
+depends:
+  build:
+  - graphviz
+  - bind
+  - dnspython
+  - cryptography
+  - pygraphviz
+  runtime:
+  - dnspython
+  - cryptography
+  - pygraphviz

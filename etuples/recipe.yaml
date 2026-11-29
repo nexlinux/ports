@@ -1,0 +1,14 @@
+name: etuples
+version: 0.3.10
+source:
+  url: https://github.com/pythological/etuples/archive/v0.3.10.tar.gz
+build:
+- pip install . --root=$DESTDIR --prefix=$PREFIX
+depends:
+  build:
+  - setuptools-scm
+  - cons
+  - multipledispatch
+  runtime:
+  - cons
+  - multipledispatch
