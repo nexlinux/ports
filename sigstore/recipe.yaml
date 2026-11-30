@@ -1,0 +1,36 @@
+name: sigstore
+version: 4.6.0
+source:
+  url: https://github.com/sigstore/sigstore-python/archive/v4.6.0.tar.gz
+build:
+- pip install . --root=$DESTDIR --prefix=$PREFIX
+depends:
+  build:
+  - pretend
+  - cryptography
+  - id
+  - platformdirs
+  - pydantic
+  - pyjwt
+  - rfc3161-client
+  - rfc8785
+  - rich
+  - securesystemslib
+  - sigstore-models
+  - sigstore-rekor-types
+  - tuf
+  - urllib3
+  runtime:
+  - cryptography
+  - id
+  - platformdirs
+  - pydantic
+  - pyjwt
+  - rfc3161-client
+  - rfc8785
+  - rich
+  - securesystemslib
+  - sigstore-models
+  - sigstore-rekor-types
+  - tuf
+  - urllib3

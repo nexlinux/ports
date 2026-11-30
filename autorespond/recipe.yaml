@@ -1,0 +1,12 @@
+name: autorespond
+version: 2.0.4
+source:
+  url: https://downloads.sourceforge.net/qmailadmin/autorespond-2.0.4.tar.gz
+build:
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR PREFIX=$PREFIX install
+depends:
+  build:
+  - qmail
+  runtime:
+  - qmail

@@ -1,0 +1,11 @@
+name: fwupd-efi
+version: '1.9'
+source:
+  url: https://github.com/fwupd/fwupd-efi/releases/download/1.9/fwupd-efi-1.9.tar.xz
+build:
+- meson setup build --prefix=$PREFIX
+- meson compile -C build
+- DESTDIR=$DESTDIR meson install -C build
+depends:
+  build:
+  - openpgp-keys-hughsie

@@ -1,0 +1,33 @@
+name: sound-juicer
+version: 3.40.0-r1
+source:
+  url: https://download.gnome.org/sources/sound-juicer/3.40/sound-juicer-3.40.0.tar.xz
+build:
+- meson setup build --prefix=$PREFIX
+- meson compile -C build
+- DESTDIR=$DESTDIR meson install -C build
+depends:
+  build:
+  - docbook-xml-dtd
+  - appstream-glib
+  - itstool
+  - gettext
+  - pkgconfig
+  - glib
+  - gtk+
+  - libcanberra-gtk3
+  - libcanberra
+  - gsettings-desktop-schemas
+  - brasero
+  - gstreamer
+  - gst-plugins-base
+  - musicbrainz
+  - iso-codes
+  - libdiscid
+  - dbus
+  - gst-plugins-flac
+  runtime:
+  - gvfs
+  - gst-plugins-cdparanoia
+  - gst-plugins-cdio
+  - gst-plugins-meta
