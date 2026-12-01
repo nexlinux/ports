@@ -1,0 +1,20 @@
+name: moserial
+version: 3.0.21
+source:
+  url: https://download.gnome.org/sources/moserial/3.0/moserial-3.0.21.tar.xz
+build:
+- ./configure --prefix=$PREFIX
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR install
+depends:
+  build:
+  - intltool
+  - itstool
+  - pkgconfig
+  - glib
+  - gsettings-desktop-schemas
+  - gtk+
+  runtime:
+  - glib
+  - gsettings-desktop-schemas
+  - gtk+

@@ -1,0 +1,13 @@
+name: acl2
+version: '8.6'
+source:
+  url: https://github.com/acl2/acl2/archive/refs/tags/8.6.tar.gz
+build:
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR PREFIX=$PREFIX install
+depends:
+  build:
+  - perl
+  - sbcl
+  runtime:
+  - emacs

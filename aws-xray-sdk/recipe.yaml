@@ -1,0 +1,18 @@
+name: aws-xray-sdk
+version: 2.16.0
+source:
+  url: https://github.com/aws/aws-xray-sdk-python/archive/2.16.0.tar.gz
+build:
+- pip install . --root=$DESTDIR --prefix=$PREFIX
+depends:
+  build:
+  - bottle
+  - flask
+  - mock
+  - sqlalchemy
+  - webtest
+  - botocore
+  - wrapt
+  runtime:
+  - botocore
+  - wrapt

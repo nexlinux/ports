@@ -1,0 +1,17 @@
+name: sysvinit
+version: '3.15'
+source:
+  url: https://codeberg.org/thejessesmith/sysvinit/releases/download/3.15/sysvinit-3.15.tar.xz
+build:
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR PREFIX=$PREFIX install
+depends:
+  build:
+  - po4a
+  - openpgp-keys-sysvinit
+  - root
+  - libselinux
+  runtime:
+  - man-pages-l10n
+  - openrc
+  - selinux-shutdown
