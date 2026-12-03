@@ -1,0 +1,19 @@
+name: gmime
+version: 2.6.23-r2
+source:
+  url: https://download.gnome.org/sources/gmime/2.6/gmime-2.6.23.tar.xz
+build:
+- ./configure --prefix=$PREFIX
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR install
+depends:
+  build:
+  - gtk-doc-am
+  - pkgconfig
+  - docbook-sgml-utils
+  - gnupg
+  runtime:
+  - glib
+  - zlib
+  - gpgme
+  - gobject-introspection

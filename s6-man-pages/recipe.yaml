@@ -1,0 +1,7 @@
+name: s6-man-pages
+version: 2.13.1.0.1
+source:
+  url: https://git.sr.ht/~flexibeast/s6-man-pages/archive/v2.13.1.0.1.tar.gz
+build:
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR PREFIX=$PREFIX install

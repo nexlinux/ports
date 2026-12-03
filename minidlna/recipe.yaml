@@ -1,0 +1,24 @@
+name: minidlna
+version: 1.3.3
+source:
+  url: https://downloads.sourceforge.net/project/minidlna/minidlna/1.3.3/minidlna-1.3.3.tar.gz
+build:
+- ./configure --prefix=$PREFIX
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR install
+depends:
+  build:
+  - pkgconfig
+  - sqlite
+  - flac
+  - libexif
+  - libid3tag
+  - libjpeg-turbo
+  - libogg
+  - libvorbis
+  - ffmpeg
+  - queue-standalone
+  - avahi
+  runtime:
+  - minidlna
+  - selinux-minidlna

@@ -1,0 +1,11 @@
+name: libqaccessibilityclient
+version: 0.6.0
+source:
+  url: https://download.kde.org/stable/stable/libqaccessibilityclient/libqaccessibilityclient-0.6.0.tar.xz
+build:
+- cmake -B build -DCMAKE_INSTALL_PREFIX=$PREFIX
+- cmake --build build -j$(nproc)
+- DESTDIR=$DESTDIR cmake --install build
+depends:
+  build:
+  - qtbase-

@@ -1,0 +1,22 @@
+name: gnome-screenshot
+version: 41.0-r1
+source:
+  url: https://download.gnome.org/sources/gnome-screenshot/41/gnome-screenshot-41.0.tar.xz
+build:
+- meson setup build --prefix=$PREFIX
+- meson compile -C build
+- DESTDIR=$DESTDIR meson install -C build
+depends:
+  build:
+  - appstream-glib
+  - libxml2
+  - gettext
+  - pkgconfig
+  - xorg-proto
+  - libX11
+  - libXext
+  - glib
+  - gtk+
+  - libhandy
+  runtime:
+  - gsettings-desktop-schemas

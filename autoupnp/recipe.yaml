@@ -1,0 +1,12 @@
+name: autoupnp
+version: 0.5.1
+source:
+  url: https://github.com/projg2/autoupnp/archive/v0.5.1.tar.gz
+build:
+- meson setup build --prefix=$PREFIX
+- meson compile -C build
+- DESTDIR=$DESTDIR meson install -C build
+depends:
+  build:
+  - miniupnpc
+  - libtinynotify
