@@ -1,0 +1,37 @@
+name: libgdiplus
+version: '6.2'
+source:
+  url: https://dev.gentoo.org/~sam/distfiles/dev-dotnet/libgdiplus/libgdiplus-6.2.tar.gz
+build:
+- ./configure --prefix=$PREFIX
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR install
+depends:
+  build:
+  - glib
+  - freetype
+  - fontconfig
+  - giflib
+  - libexif
+  - libjpeg-turbo
+  - libpng
+  - tiff
+  - cairo
+  - libX11
+  - libXrender
+  - libXt
+  - pango
+  runtime:
+  - glib
+  - freetype
+  - fontconfig
+  - giflib
+  - libexif
+  - libjpeg-turbo
+  - libpng
+  - tiff
+  - cairo
+  - libX11
+  - libXrender
+  - libXt
+  - pango

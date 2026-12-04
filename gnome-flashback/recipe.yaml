@@ -1,0 +1,71 @@
+name: gnome-flashback
+version: 3.54.0-r1
+source:
+  url: https://download.gnome.org/sources/gnome-flashback/3.54/gnome-flashback-3.54.0.tar.xz
+build:
+- ./configure --prefix=$PREFIX
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR install
+depends:
+  build:
+  - gdbus-codegen
+  - glib-utils
+  - gettext
+  - pkgconfig
+  - gdk-pixbuf
+  - gtk+
+  - gnome-desktop
+  - gnome-panel
+  - libcanberra-gtk3
+  - libcanberra
+  - glib
+  - gsettings-desktop-schemas
+  - polkit
+  - ibus
+  - upower
+  - libXrandr
+  - libXxf86vm
+  - libxcb
+  - libX11
+  - gdm
+  - elogind
+  - systemd
+  - gnome-bluetooth
+  - libXext
+  - libXi
+  - pango
+  - libxkbfile
+  - xkeyboard-config
+  - libXfixes
+  - libpulse
+  - alsa-lib
+  - pam
+  runtime:
+  - gdk-pixbuf
+  - gtk+
+  - gnome-desktop
+  - gnome-panel
+  - libcanberra-gtk3
+  - libcanberra
+  - glib
+  - gsettings-desktop-schemas
+  - polkit
+  - ibus
+  - upower
+  - libXrandr
+  - libXxf86vm
+  - libxcb
+  - libX11
+  - gdm
+  - elogind
+  - systemd
+  - gnome-bluetooth
+  - libXext
+  - libXi
+  - pango
+  - libxkbfile
+  - xkeyboard-config
+  - libXfixes
+  - libpulse
+  - alsa-lib
+  - pam

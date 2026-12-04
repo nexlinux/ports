@@ -1,0 +1,7 @@
+name: matlab
+version: 8.2.0
+source:
+  url: https://github.com/mathworks/Emacs-MATLAB-Mode/archive/refs/tags/matlab-mode-8.2.0.tar.gz
+build:
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR PREFIX=$PREFIX install
