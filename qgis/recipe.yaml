@@ -1,0 +1,64 @@
+name: qgis
+version: 4.0.3
+source:
+  url: https://qgis.org/downloads/qgis-4.0.3.tar.bz2
+build:
+- cmake -B build -DCMAKE_INSTALL_PREFIX=$PREFIX
+- cmake --build build -j$(nproc)
+- DESTDIR=$DESTDIR cmake --install build
+depends:
+  build:
+  - lex
+  - yacc
+  - qttools
+  - mock
+  - nose2
+  - psycopg
+  - pyqt6
+  - qca
+  - abseil-cpp
+  - spatialite
+  - sqlite
+  - expat
+  - libzip
+  - protobuf
+  - qtkeychain
+  - qtbase
+  - qtmultimedia
+  - qtpositioning
+  - qtserialport
+  - qtsvg
+  - git
+  - exiv2
+  - cups
+  - gdal
+  - geos
+  - libspatialindex
+  - proj
+  - zlib
+  - qscintilla
+  - qwt
+  - qt3d
+  - gsl
+  - grass
+  - hdf5
+  - GeographicLib
+  - fcgi
+  - netcdf
+  - opencl
+  - oracle-instantclient
+  - pdal
+  - postgresql
+  - httplib2
+  - markupsafe
+  - matplotlib
+  - numpy
+  - owslib
+  - pygments
+  - python-dateutil
+  - pytz
+  - pyyaml
+  - requests
+  - sip
+  - pyqt6-webengine
+  - qtdeclarative

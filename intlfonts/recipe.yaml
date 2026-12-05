@@ -1,0 +1,12 @@
+name: intlfonts
+version: 1.4.2
+source:
+  url: https://ftp.gnu.org/gnu/intlfonts/intlfonts-1.4.2.tar.gz
+build:
+- ./configure --prefix=$PREFIX
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR install
+depends:
+  build:
+  - bdftopcf
+  - mkfontscale

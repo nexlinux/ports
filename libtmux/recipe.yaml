@@ -1,0 +1,13 @@
+name: libtmux
+version: 0.46.2
+source:
+  url: https://github.com/tmux-python/libtmux/archive/v0.46.2.tar.gz
+build:
+- pip install . --root=$DESTDIR --prefix=$PREFIX
+depends:
+  build:
+  - pytest-mock
+  - pytest-rerunfailures
+  - tmux
+  runtime:
+  - tmux

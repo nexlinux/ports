@@ -1,0 +1,23 @@
+name: planner
+version: 0.14.91-r1
+source:
+  url: https://download.gnome.org/sources/planner/0.14/planner-0.14.92.tar.xz
+build:
+- meson setup build --prefix=$PREFIX
+- meson compile -C build
+- DESTDIR=$DESTDIR meson install -C build
+depends:
+  build:
+  - pkgconfig
+  - gettext
+  - glib
+  - gtk+
+  - libxml2
+  - libxslt
+  - libgda
+  runtime:
+  - glib
+  - gtk+
+  - libxml2
+  - libxslt
+  - libgda

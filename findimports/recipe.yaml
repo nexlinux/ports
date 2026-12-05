@@ -1,0 +1,6 @@
+name: findimports
+version: 3.0.0
+source:
+  url: https://github.com/mgedmin/findimports/archive/3.0.0.tar.gz
+build:
+- pip install . --root=$DESTDIR --prefix=$PREFIX

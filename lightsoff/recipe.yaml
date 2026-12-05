@@ -1,0 +1,23 @@
+name: lightsoff
+version: '48.1'
+source:
+  url: https://download.gnome.org/sources/lightsoff/48/lightsoff-48.1.tar.xz
+build:
+- meson setup build --prefix=$PREFIX
+- meson compile -C build
+- DESTDIR=$DESTDIR meson install -C build
+depends:
+  build:
+  - appstream
+  - libxml2
+  - itstool
+  - gettext
+  - pkgconfig
+  - librsvg
+  - glib
+  - gtk
+  - libadwaita
+  runtime:
+  - glib
+  - gtk
+  - libadwaita

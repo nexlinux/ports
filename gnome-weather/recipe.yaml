@@ -1,0 +1,24 @@
+name: gnome-weather
+version: '50.0'
+source:
+  url: https://download.gnome.org/sources/gnome-weather/50/gnome-weather-50.0.tar.xz
+build:
+- meson setup build --prefix=$PREFIX
+- meson compile -C build
+- DESTDIR=$DESTDIR meson install -C build
+depends:
+  build:
+  - appstream-glib
+  - libxml2
+  - typescript
+  - gettext
+  - pkgconfig
+  - glib
+  - gobject-introspection
+  - gtk
+  - gjs
+  - geoclue
+  - libadwaita
+  - libgweather
+  runtime:
+  - gsettings-desktop-schemas
