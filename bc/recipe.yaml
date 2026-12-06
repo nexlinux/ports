@@ -1,0 +1,19 @@
+name: bc
+version: 1.08.2
+source:
+  url: https://ftp.gnu.org/gnu/bc/bc-1.08.2.tar.gz
+build:
+- ./configure --prefix=$PREFIX
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR install
+depends:
+  build:
+  - flex
+  - yacc
+  - libedit
+  - readline
+  - ncurses
+  runtime:
+  - libedit
+  - readline
+  - ncurses

@@ -1,0 +1,30 @@
+name: totem-pl-parser
+version: 3.26.7
+source:
+  url: https://download.gnome.org/sources/totem-pl-parser/3.26/totem-pl-parser-3.26.7.tar.xz
+build:
+- meson setup build --prefix=$PREFIX
+- meson compile -C build
+- DESTDIR=$DESTDIR meson install -C build
+depends:
+  build:
+  - glib-utils
+  - gtk-doc
+  - docbook-xml-dtd
+  - gettext
+  - pkgconfig
+  - gvfs
+  - dbus
+  - glib
+  - libarchive
+  - libxml2
+  - libgcrypt
+  - uchardet
+  - gobject-introspection
+  runtime:
+  - glib
+  - libarchive
+  - libxml2
+  - libgcrypt
+  - uchardet
+  - gobject-introspection

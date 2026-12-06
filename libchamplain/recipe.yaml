@@ -1,0 +1,33 @@
+name: libchamplain
+version: 0.12.21
+source:
+  url: https://download.gnome.org/sources/libchamplain/0.12/libchamplain-0.12.21.tar.xz
+build:
+- meson setup build --prefix=$PREFIX
+- meson compile -C build
+- DESTDIR=$DESTDIR meson install -C build
+depends:
+  build:
+  - glib-utils
+  - pkgconfig
+  - gtk-doc
+  - docbook-xml-dtd
+  - glib
+  - gtk+
+  - clutter
+  - clutter-gtk
+  - cairo
+  - sqlite
+  - libsoup
+  - gobject-introspection
+  - cogl
+  runtime:
+  - glib
+  - gtk+
+  - clutter
+  - clutter-gtk
+  - cairo
+  - sqlite
+  - libsoup
+  - gobject-introspection
+  - cogl

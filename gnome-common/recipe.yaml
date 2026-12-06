@@ -1,0 +1,8 @@
+name: gnome-common
+version: 3.18.0-r2
+source:
+  url: https://download.gnome.org/sources/gnome-common/3.18/gnome-common-3.18.0.tar.xz
+build:
+- ./configure --prefix=$PREFIX
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR install

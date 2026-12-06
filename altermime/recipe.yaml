@@ -1,0 +1,7 @@
+name: altermime
+version: 0.3.12
+source:
+  url: https://github.com/inflex/alterMIME/archive/refs/tags/0.3.12.tar.gz
+build:
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR PREFIX=$PREFIX install

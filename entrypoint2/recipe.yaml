@@ -1,0 +1,10 @@
+name: entrypoint2
+version: '1.1'
+source:
+  url: https://github.com/ponty/entrypoint2/archive/1.1.tar.gz
+build:
+- pip install . --root=$DESTDIR --prefix=$PREFIX
+depends:
+  build:
+  - easyprocess
+  - path
