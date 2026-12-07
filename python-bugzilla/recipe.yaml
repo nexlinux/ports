@@ -1,0 +1,17 @@
+name: python-bugzilla
+version: 3.3.0
+source:
+  url: https://github.com/python-bugzilla/python-bugzilla/archive/refs/tags/v3.3.0.tar.gz
+build:
+- pip install . --root=$DESTDIR --prefix=$PREFIX
+depends:
+  build:
+  - docutils
+  - responses
+  - python-magic
+  - file
+  - requests
+  runtime:
+  - python-magic
+  - file
+  - requests

@@ -1,0 +1,34 @@
+name: gnome-contacts
+version: '50.0'
+source:
+  url: https://download.gnome.org/sources/gnome-contacts/50/gnome-contacts-50.0.tar.xz
+build:
+- meson setup build --prefix=$PREFIX
+- meson compile -C build
+- DESTDIR=$DESTDIR meson install -C build
+depends:
+  build:
+  - blueprint-compiler
+  - docbook-xml-dtd
+  - docbook-xsl-stylesheets
+  - libxml2
+  - libxslt
+  - gettext
+  - pkgconfig
+  - gobject-introspection
+  - folks
+  - gnome-online-accounts
+  - evolution-data-server
+  - libportal
+  runtime:
+  - folks
+  - libgee
+  - glib
+  - gtk
+  - libadwaita
+  - glycin
+  - evolution-data-server
+  - libportal
+  - gstreamer
+  - qrencode
+  - gnome-online-accounts

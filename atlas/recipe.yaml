@@ -1,0 +1,8 @@
+name: atlas
+version: 3.10.3
+source:
+  url: https://downloads.sourceforge.net/math-atlas/atlas3.10.3.tar.bz2
+build:
+- ./configure --prefix=$PREFIX
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR install

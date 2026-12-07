@@ -1,0 +1,10 @@
+name: deferred
+version: 0.5.1
+source:
+  url: https://github.com/kiwanami/emacs-deferred/archive/v0.5.1.tar.gz
+build:
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR PREFIX=$PREFIX install
+depends:
+  build:
+  - undercover

@@ -1,0 +1,17 @@
+name: sphinxcontrib-mermaid
+version: 2.1.1
+source:
+  url: https://github.com/mgaitan/sphinxcontrib-mermaid/archive/2.1.1.tar.gz
+build:
+- pip install . --root=$DESTDIR --prefix=$PREFIX
+depends:
+  build:
+  - defusedxml
+  - myst-parser
+  - jinja2
+  - pyyaml
+  - sphinx
+  runtime:
+  - jinja2
+  - pyyaml
+  - sphinx
