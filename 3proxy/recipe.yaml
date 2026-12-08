@@ -1,0 +1,17 @@
+name: 3proxy
+version: 1.0.3
+source:
+  url: https://github.com/3proxy/3proxy/releases/download/1.0.3/3proxy-1.0.3.tar.gz
+build:
+- cmake -B build -DCMAKE_INSTALL_PREFIX=$PREFIX
+- cmake --build build -j$(nproc)
+- DESTDIR=$DESTDIR cmake --install build
+depends:
+  build:
+  - openpgp-keys-3proxy
+  - unixODBC
+  - pam
+  - libpcre2
+  - openssl
+  runtime:
+  - 3proxy

@@ -1,0 +1,20 @@
+name: sphobjinv
+version: '2.4'
+source:
+  url: https://github.com/bskinn/sphobjinv/archive/v2.4.tar.gz
+build:
+- pip install . --root=$DESTDIR --prefix=$PREFIX
+depends:
+  build:
+  - dictdiffer
+  - stdio-mgr
+  - sphinx
+  - attrs
+  - certifi
+  - fuzzywuzzy
+  - jsonschema
+  runtime:
+  - attrs
+  - certifi
+  - fuzzywuzzy
+  - jsonschema

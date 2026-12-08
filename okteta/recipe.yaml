@@ -1,0 +1,30 @@
+name: okteta
+version: 0.26.60_pre20260628
+source:
+  url: https://dev.gentoo.org/~asturm/distfiles/kde/okteta-0.26.60_pre20260628.tar.xz
+build:
+- cmake -B build -DCMAKE_INSTALL_PREFIX=$PREFIX
+- cmake --build build -j$(nproc)
+- DESTDIR=$DESTDIR cmake --install build
+depends:
+  build:
+  - qt5compat-
+  - qtbase-
+  - qtdeclarative-
+  - kbookmarks-
+  - kcolorscheme-
+  - kcompletion-
+  - kconfig-
+  - kconfigwidgets-
+  - kcoreaddons-
+  - kcrash-
+  - kdbusaddons-
+  - ki18n-
+  - kio-
+  - kitemviews-
+  - kjobwidgets-
+  - knewstuff-
+  - kparts-
+  - kservice-
+  - kwidgetsaddons-
+  - kxmlgui-

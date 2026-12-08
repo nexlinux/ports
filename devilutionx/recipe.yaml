@@ -1,0 +1,26 @@
+name: devilutionx
+version: 1.5.5
+source:
+  url: https://github.com/diasurgical/devilutionX/releases/download/1.5.5/devilutionx-src.tar.xz
+build:
+- cmake -B build -DCMAKE_INSTALL_PREFIX=$PREFIX
+- cmake --build build -j$(nproc)
+- DESTDIR=$DESTDIR cmake --install build
+depends:
+  build:
+  - gettext
+  - bzip2
+  - libfmt
+  - libsdl2
+  - sdl2-image
+  - sdl_audiolib
+  - zlib
+  - libsodium
+  runtime:
+  - bzip2
+  - libfmt
+  - libsdl2
+  - sdl2-image
+  - sdl_audiolib
+  - zlib
+  - libsodium

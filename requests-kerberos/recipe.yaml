@@ -1,0 +1,19 @@
+name: requests-kerberos
+version: 0.15.0
+source:
+  url: https://github.com/requests/requests-kerberos/archive/v0.15.0.tar.gz
+build:
+- pip install . --root=$DESTDIR --prefix=$PREFIX
+depends:
+  build:
+  - cryptography
+  - requests
+  - pyspnego
+  - gssapi
+  - krb5
+  runtime:
+  - cryptography
+  - requests
+  - pyspnego
+  - gssapi
+  - krb5

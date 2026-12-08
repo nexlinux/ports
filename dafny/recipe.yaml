@@ -1,0 +1,24 @@
+name: dafny
+version: 4.11.0
+source:
+  url: https://github.com/dafny-lang/dafny/archive/v4.11.0.tar.gz
+build:
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR PREFIX=$PREFIX install
+depends:
+  build:
+  - coco
+  - boogie
+  - go-tools
+  - go
+  - outputcheck
+  - lit
+  - psutil
+  - nodejs
+  - dafny-bin
+  - jre
+  - z3
+  runtime:
+  - dafny-bin
+  - jre
+  - z3
