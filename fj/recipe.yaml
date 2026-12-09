@@ -1,0 +1,22 @@
+name: fj
+version: '0.51'
+source:
+  url: https://codeberg.org/martianh/fj.el/archive/0.51.tar.gz
+build:
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR PREFIX=$PREFIX install
+depends:
+  build:
+  - emacs-
+  - compat
+  - fedi
+  - magit
+  - tp
+  - transient
+  runtime:
+  - emacs-
+  - compat
+  - fedi
+  - magit
+  - tp
+  - transient

@@ -1,0 +1,21 @@
+name: gst-python
+version: 1.26.11
+source:
+  url: https://gstreamer.freedesktop.org/src/gst-python/gst-python-1.26.11.tar.xz
+build:
+- meson setup build --prefix=$PREFIX
+- meson compile -C build
+- DESTDIR=$DESTDIR meson install -C build
+depends:
+  build:
+  - pkgconfig
+  - openpgp-keys-tpm
+  - gstreamer-
+  - gst-plugins-bad-
+  - gst-plugins-base-
+  - pygobject
+  runtime:
+  - gstreamer-
+  - gst-plugins-bad-
+  - gst-plugins-base-
+  - pygobject

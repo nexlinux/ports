@@ -1,0 +1,28 @@
+name: gnome-usage
+version: '48.0'
+source:
+  url: https://download.gnome.org/sources/gnome-usage/48/gnome-usage-48.0.tar.xz
+build:
+- meson setup build --prefix=$PREFIX
+- meson compile -C build
+- DESTDIR=$DESTDIR meson install -C build
+depends:
+  build:
+  - gettext
+  - libgee
+  - glib
+  - gtk
+  - json-glib
+  - libgtop
+  - networkmanager
+  - libadwaita
+  - tinysparql
+  runtime:
+  - libgee
+  - glib
+  - gtk
+  - json-glib
+  - libgtop
+  - networkmanager
+  - libadwaita
+  - tinysparql

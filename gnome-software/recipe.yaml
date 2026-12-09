@@ -1,0 +1,53 @@
+name: gnome-software
+version: '50.4'
+source:
+  url: https://download.gnome.org/sources/gnome-software/50/gnome-software-50.4.tar.xz
+build:
+- meson setup build --prefix=$PREFIX
+- meson compile -C build
+- DESTDIR=$DESTDIR meson install -C build
+depends:
+  build:
+  - meson
+  - libxml2
+  - gdbus-codegen
+  - glib-utils
+  - gettext
+  - pkgconfig
+  - gtk-doc
+  - docbook-xml-dtd
+  - appstream
+  - gdk-pixbuf
+  - libxmlb
+  - gtk
+  - glib
+  - json-glib
+  - libsoup
+  - libadwaita
+  - sysprof-capture
+  - gsettings-desktop-schemas
+  - polkit
+  - fwupd
+  - flatpak
+  - ostree
+  - snapd
+  - snapd-glib
+  - libgudev
+  runtime:
+  - appstream
+  - gdk-pixbuf
+  - libxmlb
+  - gtk
+  - glib
+  - json-glib
+  - libsoup
+  - libadwaita
+  - sysprof-capture
+  - gsettings-desktop-schemas
+  - polkit
+  - fwupd
+  - flatpak
+  - ostree
+  - snapd
+  - snapd-glib
+  - libgudev

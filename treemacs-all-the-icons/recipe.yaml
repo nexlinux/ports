@@ -1,0 +1,14 @@
+name: treemacs-all-the-icons
+version: '3.2'
+source:
+  url: https://github.com/Alexander-Miller/treemacs/archive/3.2.tar.gz
+build:
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR PREFIX=$PREFIX install
+depends:
+  build:
+  - all-the-icons
+  - treemacs
+  runtime:
+  - all-the-icons
+  - treemacs
