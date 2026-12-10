@@ -1,0 +1,12 @@
+name: parseedn
+version: 1.2.1
+source:
+  url: https://github.com/clojure-emacs/parseedn/archive/v1.2.1.tar.gz
+build:
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR PREFIX=$PREFIX install
+depends:
+  build:
+  - parseclj
+  runtime:
+  - parseclj

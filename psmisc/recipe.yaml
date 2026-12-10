@@ -1,0 +1,25 @@
+name: psmisc
+version: '23.7'
+source:
+  url: https://downloads.sourceforge.net/psmisc/psmisc-23.7.tar.xz
+build:
+- ./configure --prefix=$PREFIX
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR install
+depends:
+  build:
+  - libtool
+  - gettext
+  - dejagnu
+  - openpgp-keys-craigsmall
+  - man-pages-l10n
+  - ncurses
+  - libapparmor
+  - libintl
+  - libselinux
+  runtime:
+  - man-pages-l10n
+  - ncurses
+  - libapparmor
+  - libintl
+  - libselinux

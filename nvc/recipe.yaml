@@ -1,0 +1,35 @@
+name: nvc
+version: 1.23.1
+source:
+  url: https://github.com/nickg/nvc/archive/r1.23.1.tar.gz
+build:
+- ./configure --prefix=$PREFIX
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR install
+depends:
+  build:
+  - check
+  - which
+  - bison
+  - flex
+  - bzip2
+  - zstd
+  - capstone
+  - elfutils
+  - icu
+  - libffi
+  - libxml2
+  - ncurses
+  - zlib
+  - llvm
+  runtime:
+  - bzip2
+  - zstd
+  - capstone
+  - elfutils
+  - icu
+  - libffi
+  - libxml2
+  - ncurses
+  - zlib
+  - llvm

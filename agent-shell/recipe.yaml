@@ -1,0 +1,14 @@
+name: agent-shell
+version: 0.99.10
+source:
+  url: https://github.com/xenodium/agent-shell/archive/refs/tags/v0.99.10.tar.gz
+build:
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR PREFIX=$PREFIX install
+depends:
+  build:
+  - acp
+  - shell-maker
+  runtime:
+  - acp
+  - shell-maker

@@ -1,0 +1,7 @@
+name: popup
+version: 0.5.9
+source:
+  url: https://github.com/auto-complete/popup-el/archive/v0.5.9.tar.gz
+build:
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR PREFIX=$PREFIX install

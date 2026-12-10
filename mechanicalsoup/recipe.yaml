@@ -1,0 +1,19 @@
+name: mechanicalsoup
+version: 1.4.0
+source:
+  url: https://github.com/mechanicalsoup/mechanicalsoup/archive/refs/tags/v1.4.0.tar.gz
+build:
+- pip install . --root=$DESTDIR --prefix=$PREFIX
+depends:
+  build:
+  - beautifulsoup4
+  - certifi
+  - lxml
+  - requests
+  - urllib3
+  runtime:
+  - beautifulsoup4
+  - certifi
+  - lxml
+  - requests
+  - urllib3

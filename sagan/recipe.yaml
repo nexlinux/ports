@@ -1,0 +1,13 @@
+name: sagan
+version: 2.0.2
+source:
+  url: https://github.com/quadrantsec/sagan/archive/refs/tags/v,2,0.2.tar.gz
+build:
+- ./configure --prefix=$PREFIX
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR install
+depends:
+  build:
+  - pkgconfig
+  runtime:
+  - barnyard2

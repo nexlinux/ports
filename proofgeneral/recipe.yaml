@@ -1,0 +1,7 @@
+name: proofgeneral
+version: '4.5'
+source:
+  url: https://github.com/ProofGeneral/PG/archive/v4.5.tar.gz
+build:
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR PREFIX=$PREFIX install
