@@ -1,0 +1,32 @@
+name: ptyxis
+version: '49.3'
+source:
+  url: https://download.gnome.org/sources/ptyxis/49/ptyxis-49.3.tar.xz
+build:
+- meson setup build --prefix=$PREFIX
+- meson compile -C build
+- DESTDIR=$DESTDIR meson install -C build
+depends:
+  build:
+  - pkgconfig
+  - desktop-file-utils
+  - appstream-glib
+  - glib
+  - gtk
+  - libadwaita
+  - vte
+  - libportal
+  - libgtop
+  - libpcre2
+  - gsettings-desktop-schemas
+  - pango
+  runtime:
+  - glib
+  - gtk
+  - libadwaita
+  - vte
+  - libportal
+  - libgtop
+  - libpcre2
+  - gsettings-desktop-schemas
+  - pango

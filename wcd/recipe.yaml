@@ -1,0 +1,17 @@
+name: wcd
+version: 6.0.7
+source:
+  url: https://downloads.sourceforge.net/wcd/wcd-6.0.7.tar.gz
+build:
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR PREFIX=$PREFIX install
+depends:
+  build:
+  - ghostscript-gpl
+  - pkgconfig
+  - openpgp-keys-erwinwaterlander
+  - ncurses
+  - libunistring
+  runtime:
+  - ncurses
+  - libunistring

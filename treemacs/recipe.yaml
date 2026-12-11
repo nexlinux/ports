@@ -1,0 +1,26 @@
+name: treemacs
+version: '3.2'
+source:
+  url: https://github.com/Alexander-Miller/treemacs/archive/3.2.tar.gz
+build:
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR PREFIX=$PREFIX install
+depends:
+  build:
+  - emacs-
+  - ace-window
+  - cfrs
+  - dash
+  - ht
+  - hydra
+  - pfuture
+  - s
+  runtime:
+  - emacs-
+  - ace-window
+  - cfrs
+  - dash
+  - ht
+  - hydra
+  - pfuture
+  - s

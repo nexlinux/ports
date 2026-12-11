@@ -1,0 +1,20 @@
+name: zvbi
+version: 0.2.45
+source:
+  url: https://github.com/zapping-vbi/zvbi/archive/v0.2.45.tar.gz
+build:
+- ./configure --prefix=$PREFIX
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR install
+depends:
+  build:
+  - doxygen
+  - gettext
+  - openpgp-keys-zvbi
+  - libpng
+  - libintl
+  - libX11
+  runtime:
+  - libpng
+  - libintl
+  - libX11

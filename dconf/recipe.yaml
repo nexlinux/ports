@@ -1,0 +1,22 @@
+name: dconf
+version: 0.49.0
+source:
+  url: https://download.gnome.org/sources/dconf/0.49/dconf-0.49.0.tar.xz
+build:
+- meson setup build --prefix=$PREFIX
+- meson compile -C build
+- DESTDIR=$DESTDIR meson install -C build
+depends:
+  build:
+  - docbook-xml-dtd
+  - docbook-xsl-stylesheets
+  - libxslt
+  - gdbus-codegen
+  - gtk-doc
+  - gettext
+  - pkgconfig
+  - glib
+  - dbus
+  runtime:
+  - glib
+  - dbus

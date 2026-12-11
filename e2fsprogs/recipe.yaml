@@ -1,0 +1,25 @@
+name: e2fsprogs
+version: 1.47.4
+source:
+  url: https://www.kernel.org/pub/linux/kernel/people/tytso/e2fsprogs/v1.47.4/e2fsprogs-1.47.4.tar.xz
+build:
+- ./configure --prefix=$PREFIX
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR install
+depends:
+  build:
+  - texinfo
+  - pkgconfig
+  - gettext
+  - openpgp-keys-tytso
+  - libarchive
+  - lvm2
+  - fuse
+  - libintl
+  - util-linux
+  runtime:
+  - libarchive
+  - lvm2
+  - fuse
+  - libintl
+  - util-linux
