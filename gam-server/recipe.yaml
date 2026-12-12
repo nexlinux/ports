@@ -1,0 +1,17 @@
+name: gam-server
+version: 0.1.10-r3
+source:
+  url: https://pkgconfig.freedesktop.org/releases/pkg-config-0.26.tar.gz
+build:
+- ./configure --prefix=$PREFIX
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR install
+depends:
+  build:
+  - glib
+  - libgamin
+  - fam
+  runtime:
+  - glib
+  - libgamin
+  - fam

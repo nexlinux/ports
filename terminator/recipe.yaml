@@ -1,0 +1,30 @@
+name: terminator
+version: 2.1.6
+source:
+  url: https://github.com/gnome-terminator/terminator/releases/download/v2.1.6/terminator-2.1.6.tar.gz
+build:
+- pip install . --root=$DESTDIR --prefix=$PREFIX
+depends:
+  build:
+  - intltool
+  - gettext
+  - dbus-python
+  - libnotify
+  - openpgp-keys-terminator
+  - glib
+  - configobj
+  - psutil
+  - pycairo
+  - pygobject
+  - gsettings-desktop-schemas
+  - gtk+
+  - vte
+  runtime:
+  - glib
+  - configobj
+  - psutil
+  - pycairo
+  - pygobject
+  - gsettings-desktop-schemas
+  - gtk+
+  - vte

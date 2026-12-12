@@ -1,0 +1,26 @@
+name: geocode-glib
+version: 3.26.4-r201
+source:
+  url: https://download.gnome.org/sources/geocode-glib/3.26/geocode-glib-3.26.4.tar.xz
+build:
+- meson setup build --prefix=$PREFIX
+- meson compile -C build
+- DESTDIR=$DESTDIR meson install -C build
+depends:
+  build:
+  - glib-utils
+  - gtk-doc
+  - docbook-xml-dtd
+  - gettext
+  - pkgconfig
+  - glib
+  - json-glib
+  - libsoup
+  - gobject-introspection
+  - geocode-glib
+  runtime:
+  - glib
+  - json-glib
+  - libsoup
+  - gobject-introspection
+  - geocode-glib

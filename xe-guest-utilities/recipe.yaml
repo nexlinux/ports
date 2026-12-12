@@ -1,0 +1,15 @@
+name: xe-guest-utilities
+version: 10.0.1
+source:
+  url: https://github.com/xenserver/xe-guest-utilities/archive/v10.0.1.tar.gz
+build:
+- go build -o xe-guest-utilities
+- mkdir -p $DESTDIR$PREFIX/bin
+- cp xe-guest-utilities $DESTDIR$PREFIX/bin/
+depends:
+  build:
+  - iproute2
+  - xen-tools
+  runtime:
+  - iproute2
+  - xen-tools

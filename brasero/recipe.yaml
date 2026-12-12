@@ -1,0 +1,39 @@
+name: brasero
+version: 3.12.3-r4
+source:
+  url: https://download.gnome.org/sources/brasero/3.12/brasero-3.12.4.tar.xz
+build:
+- meson setup build --prefix=$PREFIX
+- meson compile -C build
+- DESTDIR=$DESTDIR meson install -C build
+depends:
+  build:
+  - intltool
+  - itstool
+  - gtk-doc-am
+  - gettext
+  - pkgconfig
+  - glib
+  - gtk+
+  - gstreamer
+  - gst-plugins-base
+  - libxml2
+  - libnotify
+  - libcanberra-gtk3
+  - libcanberra
+  - libICE
+  - libSM
+  - gobject-introspection
+  - libburn
+  - libisofs
+  - nautilus
+  - totem-pl-parser
+  - tinysparql
+  runtime:
+  - gst-plugins-good
+  - gst-plugins-meta
+  - hicolor-icon-theme
+  - libdvdcss
+  - cdrdao
+  - cdrtools
+  - dvd+rw-tools
