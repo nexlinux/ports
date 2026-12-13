@@ -1,0 +1,14 @@
+name: qstylizer
+version: 0.2.4
+source:
+  url: https://github.com/blambright/qstylizer/archive/0.2.4.tar.gz
+build:
+- pip install . --root=$DESTDIR --prefix=$PREFIX
+depends:
+  build:
+  - pbr
+  - tinycss2
+  - inflection
+  runtime:
+  - tinycss2
+  - inflection

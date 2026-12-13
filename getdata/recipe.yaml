@@ -1,0 +1,14 @@
+name: getdata
+version: 0.12.0
+source:
+  url: https://github.com/ketiltrout/getdata/archive/refs/tags/v0.12.0.tar.gz
+build:
+- ./configure --prefix=$PREFIX
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR install
+depends:
+  build:
+  - libltdl
+  - bzip2
+  - xz-utils
+  - perl

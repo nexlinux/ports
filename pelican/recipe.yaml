@@ -1,0 +1,39 @@
+name: pelican
+version: 4.12.0
+source:
+  url: https://github.com/getpelican/pelican/archive/4.12.0.tar.gz
+build:
+- pip install . --root=$DESTDIR --prefix=$PREFIX
+depends:
+  build:
+  - markdown
+  - typogrify
+  - lxml
+  - beautifulsoup4
+  - pytest-xdist
+  - docutils
+  - blinker
+  - feedgenerator
+  - jinja2
+  - ordered-set
+  - pygments
+  - python-dateutil
+  - pytz
+  - rich
+  - unidecode
+  - watchfiles
+  - sphinx
+  runtime:
+  - docutils
+  - blinker
+  - feedgenerator
+  - jinja2
+  - ordered-set
+  - pygments
+  - python-dateutil
+  - pytz
+  - rich
+  - unidecode
+  - watchfiles
+  - sphinx
+  - markdown

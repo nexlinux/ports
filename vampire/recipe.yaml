@@ -1,0 +1,15 @@
+name: vampire
+version: 5.0.1
+source:
+  url: https://github.com/vprover/vampire/releases/download/v5.0.1/vampire.tar.gz
+build:
+- cmake -B build -DCMAKE_INSTALL_PREFIX=$PREFIX
+- cmake --build build -j$(nproc)
+- DESTDIR=$DESTDIR cmake --install build
+depends:
+  build:
+  - gmp
+  - z3
+  runtime:
+  - gmp
+  - z3

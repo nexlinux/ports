@@ -1,0 +1,16 @@
+name: nautilus-sendto
+version: 3.8.6-r1
+source:
+  url: https://download.gnome.org/sources/nautilus-sendto/3.8/nautilus-sendto-3.8.6.tar.xz
+build:
+- meson setup build --prefix=$PREFIX
+- meson compile -C build
+- DESTDIR=$DESTDIR meson install -C build
+depends:
+  build:
+  - appstream-glib
+  - gettext
+  - pkgconfig
+  - glib
+  runtime:
+  - glib
