@@ -1,0 +1,13 @@
+name: dzip
+version: '3.2'
+source:
+  url: https://github.com/kugelrund/dzip/archive/refs/tags/v3.2.tar.gz
+build:
+- cmake -B build -DCMAKE_INSTALL_PREFIX=$PREFIX
+- cmake --build build -j$(nproc)
+- DESTDIR=$DESTDIR cmake --install build
+depends:
+  build:
+  - zlib
+  runtime:
+  - zlib

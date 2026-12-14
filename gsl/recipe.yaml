@@ -1,0 +1,14 @@
+name: gsl
+version: '2.8'
+source:
+  url: https://ftp.gnu.org/gnu/gsl/gsl-2.8.tar.gz
+build:
+- ./configure --prefix=$PREFIX
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR install
+depends:
+  build:
+  - pkgconfig
+  - flexiblas
+  runtime:
+  - flexiblas

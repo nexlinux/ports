@@ -1,0 +1,14 @@
+name: license-expression
+version: 30.4.4
+source:
+  url: https://github.com/aboutcode-org/license-expression/archive/v30.4.4.tar.gz
+build:
+- ./configure --prefix=$PREFIX
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR install
+depends:
+  build:
+  - setuptools-scm
+  - boolean-py
+  runtime:
+  - boolean-py

@@ -1,0 +1,16 @@
+name: xelb
+version: '0.22'
+source:
+  url: https://github.com/emacs-exwm/xelb/archive/0.22.tar.gz
+build:
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR PREFIX=$PREFIX install
+depends:
+  build:
+  - emacs
+  - compat
+  - xauth
+  runtime:
+  - emacs
+  - compat
+  - xauth

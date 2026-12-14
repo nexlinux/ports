@@ -1,0 +1,26 @@
+name: tarsnap
+version: 1.0.41
+source:
+  url: https://www.tarsnap.com/download/tarsnap-autoconf-1.0.41.tgz
+build:
+- ./configure --prefix=$PREFIX
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR install
+depends:
+  build:
+  - openpgp-keys-tarsnap
+  - bzip2
+  - openssl
+  - e2fsprogs
+  - zlib
+  - acl
+  - xz-utils
+  - attr
+  runtime:
+  - bzip2
+  - openssl
+  - e2fsprogs
+  - zlib
+  - acl
+  - xz-utils
+  - attr

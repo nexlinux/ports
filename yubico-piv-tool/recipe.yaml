@@ -1,0 +1,22 @@
+name: yubico-piv-tool
+version: 2.7.2
+source:
+  url: https://developers.yubico.com/yubico-piv-tool/Releases/yubico-piv-tool-2.7.2.tar.gz
+build:
+- cmake -B build -DCMAKE_INSTALL_PREFIX=$PREFIX
+- cmake --build build -j$(nproc)
+- DESTDIR=$DESTDIR cmake --install build
+depends:
+  build:
+  - gengetopt
+  - help2man
+  - pkgconfig
+  - check
+  - openpgp-keys-yubico
+  - pcsc-lite
+  - openssl
+  - zlib
+  runtime:
+  - pcsc-lite
+  - openssl
+  - zlib
