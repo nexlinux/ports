@@ -1,0 +1,11 @@
+name: libfastjson
+version: 1.2609.0
+source:
+  url: https://github.com/rsyslog/libfastjson/archive/v1.2609.0.tar.gz
+build:
+- ./configure --prefix=$PREFIX
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR install
+depends:
+  build:
+  - autoconf-archive

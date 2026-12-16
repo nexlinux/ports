@@ -1,0 +1,17 @@
+name: libcroco
+version: 0.6.13-r2
+source:
+  url: https://download.gnome.org/sources/libcroco/0.6/libcroco-0.6.13.tar.xz
+build:
+- ./configure --prefix=$PREFIX
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR install
+depends:
+  build:
+  - gtk-doc-am
+  - pkgconfig
+  - glib
+  - libxml2
+  runtime:
+  - glib
+  - libxml2

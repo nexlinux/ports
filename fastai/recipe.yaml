@@ -1,0 +1,17 @@
+name: fastai
+version: 2.8.7
+source:
+  url: https://github.com/fastai/fastai/archive/refs/tags/2.8.7.tar.gz
+build:
+- pip install . --root=$DESTDIR --prefix=$PREFIX
+depends:
+  build:
+  - pytorch
+  - fastcore
+  - fastdownload
+  - fastprogress
+  runtime:
+  - pytorch
+  - fastcore
+  - fastdownload
+  - fastprogress

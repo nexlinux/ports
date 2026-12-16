@@ -1,0 +1,23 @@
+name: libunique
+version: 1.1.6-r3
+source:
+  url: https://download.gnome.org/sources/libunique/1.1/libunique-1.1.6.tar.bz2
+build:
+- ./configure --prefix=$PREFIX
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR install
+depends:
+  build:
+  - glib
+  - gtk+
+  - libX11
+  - dbus-glib
+  - dbus
+  - gobject-introspection
+  runtime:
+  - glib
+  - gtk+
+  - libX11
+  - dbus-glib
+  - dbus
+  - gobject-introspection
