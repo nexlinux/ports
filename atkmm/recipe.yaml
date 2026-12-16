@@ -1,0 +1,17 @@
+name: atkmm
+version: 2.36.3
+source:
+  url: https://download.gnome.org/sources/atkmm/2.36/atkmm-2.36.3.tar.xz
+build:
+- meson setup build --prefix=$PREFIX
+- meson compile -C build
+- DESTDIR=$DESTDIR meson install -C build
+depends:
+  build:
+  - pkgconfig
+  - mm-common
+  - doxygen
+  - libxslt
+  - glibmm
+  - atk
+  - libsigc++

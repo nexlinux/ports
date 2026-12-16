@@ -1,0 +1,33 @@
+name: nut
+version: 2.8.5
+source:
+  url: https://networkupstools.org/source/2.8/nut-2.8.5.tar.gz
+build:
+- ./configure --prefix=$PREFIX
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR install
+depends:
+  build:
+  - pkgconfig
+  - asciidoc
+  - cppunit
+  - nut
+  - libltdl
+  - udev
+  - gd
+  - libgpiod
+  - i2c-tools
+  - freeipmi
+  - libmodbus
+  - net-snmp
+  - openssl
+  - systemd
+  - tcp-wrappers
+  - glib
+  - upower
+  - libusb
+  - neon
+  - avahi
+  runtime:
+  - pyqt6
+  - selinux-nut

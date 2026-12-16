@@ -1,0 +1,13 @@
+name: django-taggit
+version: 7.0.0
+source:
+  url: https://github.com/django-commons/django-taggit/archive/7.0.0.tar.gz
+build:
+- pip install . --root=$DESTDIR --prefix=$PREFIX
+depends:
+  build:
+  - django
+  - djangorestframework
+  runtime:
+  - django
+  - djangorestframework

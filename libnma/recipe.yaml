@@ -1,0 +1,25 @@
+name: libnma
+version: 1.10.6-r2
+source:
+  url: https://download.gnome.org/sources/libnma/1.10/libnma-1.10.6.tar.xz
+build:
+- meson setup build --prefix=$PREFIX
+- meson compile -C build
+- DESTDIR=$DESTDIR meson install -C build
+depends:
+  build:
+  - libxml2
+  - gettext
+  - pkgconfig
+  - gtk-doc
+  - docbook-xml-dtd
+  - networkmanager
+  - gtk
+  - iso-codes
+  - mobile-broadband-provider-info
+  - glib
+  - gtk+
+  - gcr
+  - gobject-introspection
+  runtime:
+  - nm-applet
