@@ -1,0 +1,15 @@
+name: stdcompat
+version: '22.0'
+source:
+  url: https://github.com/ocamllibs/stdcompat/archive/refs/tags/22.0.tar.gz
+build:
+- ./configure --prefix=$PREFIX
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR install
+depends:
+  build:
+  - dune
+  - findlib
+  - ocaml
+  - result
+  - uchar

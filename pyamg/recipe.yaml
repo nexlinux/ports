@@ -1,0 +1,19 @@
+name: pyamg
+version: 5.4.1
+source:
+  url: https://github.com/pyamg/pyamg/archive/refs/tags/v5.4.1.tar.gz
+build:
+- meson setup build --prefix=$PREFIX
+- meson compile -C build
+- DESTDIR=$DESTDIR meson install -C build
+depends:
+  build:
+  - versioningit
+  - matplotlib
+  - pybind11
+  - numpy
+  runtime:
+  - cppheaderparser
+  - numpy
+  - pyyaml
+  - scipy

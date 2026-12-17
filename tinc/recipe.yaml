@@ -1,0 +1,16 @@
+name: tinc
+version: 1.0.37
+source:
+  url: https://www.tinc-vpn.org/packages/tinc-1.0.37.tar.gz
+build:
+- ./configure --prefix=$PREFIX
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR install
+depends:
+  build:
+  - openpgp-keys-tinc
+  - openssl
+  - lzo
+  - zlib
+  runtime:
+  - vde

@@ -1,0 +1,7 @@
+name: dashboard
+version: 1.8.0
+source:
+  url: https://github.com/emacs-dashboard/emacs-dashboard/archive/1.8.0.tar.gz
+build:
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR PREFIX=$PREFIX install

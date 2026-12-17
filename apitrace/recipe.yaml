@@ -1,0 +1,19 @@
+name: apitrace
+version: '13.0'
+source:
+  url: https://github.com/apitrace/apitrace/archive/13.0.tar.gz
+build:
+- cmake -B build -DCMAKE_INSTALL_PREFIX=$PREFIX
+- cmake --build build -j$(nproc)
+- DESTDIR=$DESTDIR cmake --install build
+depends:
+  build:
+  - pkgconfig
+  - gtest
+  - brotli
+  - snappy
+  - libpng
+  - waffle
+  - zlib
+  - qtbase
+  - libX11

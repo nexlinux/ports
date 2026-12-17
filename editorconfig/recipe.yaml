@@ -1,0 +1,13 @@
+name: editorconfig
+version: 0.17.1
+source:
+  url: https://github.com/editorconfig/editorconfig-core-py/archive/v0.17.1.tar.gz
+build:
+- cmake -B build -DCMAKE_INSTALL_PREFIX=$PREFIX
+- cmake --build build -j$(nproc)
+- DESTDIR=$DESTDIR cmake --install build
+depends:
+  build:
+  - editorconfig-core-c
+  runtime:
+  - editorconfig-core-c

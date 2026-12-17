@@ -1,0 +1,12 @@
+name: snappy-java
+version: 1.1.10.8
+source:
+  url: https://github.com/xerial/snappy-java/archive/v1.1.10.8.tar.gz
+build:
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR PREFIX=$PREFIX install
+depends:
+  build:
+  - osgi-core
+  runtime:
+  - jre

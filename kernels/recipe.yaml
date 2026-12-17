@@ -1,0 +1,20 @@
+name: kernels
+version: 0.19.1
+source:
+  url: https://github.com/huggingface/kernels/archive/refs/tags/v0.19.1.tar.gz
+build:
+- cargo build --release
+- mkdir -p $DESTDIR$PREFIX/bin
+- cp target/release/kernels $DESTDIR$PREFIX/bin/
+depends:
+  build:
+  - sigstore
+  - huggingface_hub
+  - packaging
+  - pyyaml
+  - tomlkit
+  runtime:
+  - huggingface_hub
+  - packaging
+  - pyyaml
+  - tomlkit

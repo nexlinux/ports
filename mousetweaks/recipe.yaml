@@ -1,0 +1,28 @@
+name: mousetweaks
+version: 3.32.0-r1
+source:
+  url: https://download.gnome.org/sources/mousetweaks/3.32/mousetweaks-3.32.0.tar.xz
+build:
+- ./configure --prefix=$PREFIX
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR install
+depends:
+  build:
+  - glib-utils
+  - gettext
+  - pkgconfig
+  - glib
+  - gtk+
+  - gsettings-desktop-schemas
+  - libX11
+  - libXtst
+  - libXfixes
+  - libXcursor
+  runtime:
+  - glib
+  - gtk+
+  - gsettings-desktop-schemas
+  - libX11
+  - libXtst
+  - libXfixes
+  - libXcursor
