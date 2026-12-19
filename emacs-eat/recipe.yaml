@@ -1,0 +1,13 @@
+name: emacs-eat
+version: 0.9.4
+source:
+  url: https://codeberg.org/akib/emacs-eat/archive/v0.9.4.tar.gz
+build:
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR PREFIX=$PREFIX install
+depends:
+  build:
+  - texinfo
+  - compat
+  runtime:
+  - compat

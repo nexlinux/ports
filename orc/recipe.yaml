@@ -1,0 +1,11 @@
+name: orc
+version: 0.4.44
+source:
+  url: https://gstreamer.freedesktop.org/src/orc/orc-0.4.44.tar.xz
+build:
+- meson setup build --prefix=$PREFIX
+- meson compile -C build
+- DESTDIR=$DESTDIR meson install -C build
+depends:
+  build:
+  - openpgp-keys-tpm

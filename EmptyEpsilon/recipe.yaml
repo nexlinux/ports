@@ -1,0 +1,19 @@
+name: EmptyEpsilon
+version: 2022.10.28
+source:
+  url: https://github.com/daid/EmptyEpsilon/archive/EE-2022.10.28.tar.gz
+build:
+- cmake -B build -DCMAKE_INSTALL_PREFIX=$PREFIX
+- cmake --build build -j$(nproc)
+- DESTDIR=$DESTDIR cmake --install build
+depends:
+  build:
+  - nlohmann_json
+  - freetype
+  - libsdl2
+  - glm
+  runtime:
+  - nlohmann_json
+  - freetype
+  - libsdl2
+  - glm

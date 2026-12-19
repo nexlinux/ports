@@ -1,0 +1,11 @@
+name: inotify-tools
+version: 4.25.9.0
+source:
+  url: https://github.com/inotify-tools/inotify-tools/archive/4.25.9.0.tar.gz
+build:
+- ./configure --prefix=$PREFIX
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR install
+depends:
+  build:
+  - doxygen
