@@ -1,0 +1,14 @@
+name: gnome-getting-started-docs
+version: 3.38.1
+source:
+  url: https://download.gnome.org/sources/gnome-getting-started-docs/3.38/gnome-getting-started-docs-3.38.1.tar.xz
+build:
+- ./configure --prefix=$PREFIX
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR install
+depends:
+  build:
+  - itstool
+  - gnome-user-docs
+  runtime:
+  - gnome-user-docs

@@ -1,0 +1,20 @@
+name: pcsc-lite
+version: 2.5.3
+source:
+  url: https://pcsclite.apdu.fr/files/pcsc-lite-2.5.3.tar.xz
+build:
+- meson setup build --prefix=$PREFIX
+- meson compile -C build
+- DESTDIR=$DESTDIR meson install -C build
+depends:
+  build:
+  - lex
+  - pkgconfig
+  - openpgp-keys-ludovicrousseau
+  - libusb
+  - libudev
+  - polkit
+  - openct
+  - pcscd
+  runtime:
+  - selinux-pcscd

@@ -1,0 +1,36 @@
+name: gnome-music
+version: '51.0'
+source:
+  url: https://download.gnome.org/sources/gnome-music/51/gnome-music-51.0.tar.xz
+build:
+- meson setup build --prefix=$PREFIX
+- meson compile -C build
+- DESTDIR=$DESTDIR meson install -C build
+depends:
+  build:
+  - libxml2
+  - blueprint-compiler
+  - itstool
+  - gettext
+  - pkgconfig
+  - glib
+  - gobject-introspection
+  - gtk
+  - libadwaita
+  - libmediaart
+  - libsoup
+  - tinysparql
+  - pango
+  - pygobject
+  - pycairo
+  - grilo
+  - grilo-plugins
+  - glycin
+  runtime:
+  - localsearch
+  - libnotify
+  - gstreamer
+  - gst-plugins-base
+  - gst-plugins-meta
+  - grilo-plugins
+  - xdg-user-dirs

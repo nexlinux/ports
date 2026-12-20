@@ -1,0 +1,8 @@
+name: date
+version: 3.0.6
+source:
+  url: https://github.com/HowardHinnant/date/archive/refs/tags/v3.0.6.tar.gz
+build:
+- cmake -B build -DCMAKE_INSTALL_PREFIX=$PREFIX
+- cmake --build build -j$(nproc)
+- DESTDIR=$DESTDIR cmake --install build

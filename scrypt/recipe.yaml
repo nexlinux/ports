@@ -1,0 +1,11 @@
+name: scrypt
+version: 1.3.3
+source:
+  url: https://www.tarsnap.com/scrypt/scrypt-1.3.3.tgz
+build:
+- ./configure --prefix=$PREFIX
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR install
+depends:
+  build:
+  - openpgp-keys-tarsnap

@@ -1,0 +1,16 @@
+name: pylatex
+version: 1.4.2
+source:
+  url: https://github.com/JelteF/PyLaTeX/archive/v1.4.2.tar.gz
+build:
+- pip install . --root=$DESTDIR --prefix=$PREFIX
+depends:
+  build:
+  - matplotlib
+  - numpy
+  - quantities
+  - texlive
+  - texlive-latexextra
+  - ordered-set
+  runtime:
+  - ordered-set

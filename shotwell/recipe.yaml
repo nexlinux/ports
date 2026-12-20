@@ -1,0 +1,40 @@
+name: shotwell
+version: '33.2'
+source:
+  url: https://download.gnome.org/sources/shotwell/33.2/shotwell-33.2.tar.xz
+build:
+- meson setup build --prefix=$PREFIX
+- meson compile -C build
+- DESTDIR=$DESTDIR meson install -C build
+depends:
+  build:
+  - appstream-glib
+  - glib
+  - gdbus-codegen
+  - itstool
+  - gettext
+  - pkgconfig
+  - libsoup
+  - gexiv2
+  - gcr
+  - gtk
+  - libgee
+  - webkit-gtk
+  - json-glib
+  - libxml2
+  - gdk-pixbuf
+  - sqlite
+  - gstreamer
+  - gst-plugins-base
+  - libgphoto2
+  - libgudev
+  - libraw
+  - libexif
+  - libsecret
+  - libportal
+  - libwebp
+  - cairo
+  - opencv
+  runtime:
+  - gst-plugins-gdkpixbuf
+  - gst-plugins-meta
