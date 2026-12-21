@@ -1,0 +1,49 @@
+name: handbrake
+version: 1.12.0
+source:
+  url: https://github.com/HandBrake/HandBrake/releases/download/1.12.0/handbrake-1.12.0-source.tar.bz2
+build:
+- ./configure --prefix=$PREFIX
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR install
+depends:
+  build:
+  - cmake
+  - nasm
+  - meson
+  - gettext
+  - clang
+  - bzip2
+  - xz-utils
+  - jansson
+  - dav1d
+  - libjpeg-turbo
+  - libass
+  - libbluray
+  - libdvdnav
+  - libdvdread
+  - libtheora
+  - libvorbis
+  - libvpx
+  - opus
+  - speex
+  - svt-av1
+  - x264
+  - zimg
+  - lame
+  - zlib
+  - fdk-aac
+  - libdovi
+  - gtk
+  - glib
+  - libxml2
+  - gdk-pixbuf
+  - pango
+  - numactl
+  - nv-codec-headers
+  - libva
+  - libvpl
+  - libX11
+  - libdrm
+  runtime:
+  - amdgpu-pro-amf

@@ -1,0 +1,15 @@
+name: tdb
+version: 1.4.16
+source:
+  url: https://samba.org/ftp/tdb/tdb-1.4.16.tar.gz
+build:
+- ./configure --prefix=$PREFIX
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR install
+depends:
+  build:
+  - docbook-xml-dtd
+  - openpgp-keys-samba
+  - libbsd
+  runtime:
+  - libbsd

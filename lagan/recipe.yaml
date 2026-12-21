@@ -1,0 +1,12 @@
+name: lagan
+version: 2.0-r4
+source:
+  url: http://lagan.stanford.edu/lagan_web/lagan20.tar.gz
+build:
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR PREFIX=$PREFIX install
+depends:
+  build:
+  - perl
+  runtime:
+  - perl

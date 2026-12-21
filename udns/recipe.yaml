@@ -1,0 +1,14 @@
+name: udns
+version: '0.7'
+source:
+  url: https://www.corpit.ru/mjt/udns/udns-0.7.tar.gz
+build:
+- ./configure --prefix=$PREFIX
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR install
+depends:
+  build:
+  - openpgp-keys-michaeltokarev
+  - rblcheck
+  runtime:
+  - rblcheck

@@ -1,0 +1,15 @@
+name: rustworkx
+version: 0.18.1
+source:
+  url: https://github.com/Qiskit/rustworkx/archive/refs/tags/0.18.1.tar.gz
+build:
+- cargo build --release
+- mkdir -p $DESTDIR$PREFIX/bin
+- cp target/release/rustworkx $DESTDIR$PREFIX/bin/
+depends:
+  build:
+  - graphviz
+  - networkx
+  - numpy
+  runtime:
+  - numpy

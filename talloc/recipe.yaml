@@ -1,0 +1,16 @@
+name: talloc
+version: 2.6.0
+source:
+  url: https://www.samba.org/ftp/talloc/talloc-2.6.0.tar.gz
+build:
+- ./configure --prefix=$PREFIX
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR install
+depends:
+  build:
+  - libxslt
+  - gettext
+  - openpgp-keys-samba
+  - libbsd
+  runtime:
+  - libbsd

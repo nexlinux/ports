@@ -1,0 +1,13 @@
+name: libaec
+version: 1.1.8
+source:
+  url: https://github.com/Deutsches-Klimarechenzentrum/libaec/archive/refs/tags/v1.1.8.tar.gz
+build:
+- cmake -B build -DCMAKE_INSTALL_PREFIX=$PREFIX
+- cmake --build build -j$(nproc)
+- DESTDIR=$DESTDIR cmake --install build
+depends:
+  build:
+  - szip
+  runtime:
+  - szip
