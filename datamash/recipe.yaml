@@ -1,0 +1,16 @@
+name: datamash
+version: '1.9'
+source:
+  url: https://ftp.gnu.org/gnu/datamash/datamash-1.9.tar.gz
+build:
+- ./configure --prefix=$PREFIX
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR install
+depends:
+  build:
+  - gettext
+  - openssl
+  - libintl
+  runtime:
+  - libintl
+  - openssl

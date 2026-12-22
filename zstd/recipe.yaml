@@ -1,0 +1,18 @@
+name: zstd
+version: 1.6.0
+source:
+  url: https://github.com/facebook/zstd/releases/download/v1.6.0/zstd-1.6.0.tar.gz
+build:
+- cmake -B build -DCMAKE_INSTALL_PREFIX=$PREFIX
+- cmake --build build -j$(nproc)
+- DESTDIR=$DESTDIR cmake --install build
+depends:
+  build:
+  - openpgp-keys-zstd
+  - xz-utils
+  - lz4
+  - zlib
+  runtime:
+  - xz-utils
+  - lz4
+  - zlib

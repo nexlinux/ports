@@ -1,0 +1,33 @@
+name: gtk-doc
+version: 1.36.1
+source:
+  url: https://download.gnome.org/sources/gtk-doc/1.36/gtk-doc-1.36.1.tar.xz
+build:
+- meson setup build --prefix=$PREFIX
+- meson compile -C build
+- DESTDIR=$DESTDIR meson install -C build
+depends:
+  build:
+  - parameterized
+  - gtk-doc-am-
+  - itstool
+  - pkgconfig
+  - glib
+  - libxslt
+  - libxml2
+  - docbook-xml-dtd
+  - docbook-xsl-stylesheets
+  - docbook-sgml-dtd
+  - docbook-dsssl-stylesheets
+  - emacs
+  - pygments
+  runtime:
+  - glib
+  - libxslt
+  - libxml2
+  - docbook-xml-dtd
+  - docbook-xsl-stylesheets
+  - docbook-sgml-dtd
+  - docbook-dsssl-stylesheets
+  - emacs
+  - pygments

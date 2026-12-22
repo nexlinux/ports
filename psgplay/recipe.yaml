@@ -1,0 +1,11 @@
+name: psgplay
+version: 1.0.2
+source:
+  url: https://github.com/frno7/psgplay/archive/refs/tags/v1.0.2.tar.gz
+build:
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR PREFIX=$PREFIX install
+depends:
+  build:
+  - alsa-lib
+  - portaudio

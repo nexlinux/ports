@@ -1,0 +1,12 @@
+name: cppi
+version: '1.18'
+source:
+  url: https://ftp.gnu.org/gnu/cppi/cppi-1.18.tar.xz
+build:
+- ./configure --prefix=$PREFIX
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR install
+depends:
+  build:
+  - xz-utils
+  - gettext

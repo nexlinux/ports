@@ -1,0 +1,34 @@
+name: calamares
+version: 3.4.3
+source:
+  url: https://codeberg.org/Calamares/calamares/releases/download/v3.4.3/calamares-3.4.3.tar.gz
+build:
+- cmake -B build -DCMAKE_INSTALL_PREFIX=$PREFIX
+- cmake --build build -j$(nproc)
+- DESTDIR=$DESTDIR cmake --install build
+depends:
+  build:
+  - qttools-
+  - yaml-cpp
+  - icu
+  - boost
+  - libpwquality
+  - qtbase-
+  - qtdeclarative-
+  - qtsvg-
+  - kconfig-
+  - kcoreaddons-
+  - kcrash-
+  - kpackage-
+  - kparts-
+  - dmidecode
+  - kpmcore
+  - libcrypt
+  runtime:
+  - sudo
+  - rsync
+  - grub
+  - os-prober
+  - squashfs-tools
+  - timezone-data
+  - gemato
