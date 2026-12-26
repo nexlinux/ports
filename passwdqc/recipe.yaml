@@ -1,0 +1,15 @@
+name: passwdqc
+version: 2.1.0
+source:
+  url: https://www.openwall.com/passwdqc/passwdqc-2.1.0.tar.gz
+build:
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR PREFIX=$PREFIX install
+depends:
+  build:
+  - openpgp-keys-openwall
+  - pam
+  - libcrypt
+  runtime:
+  - pam
+  - libcrypt

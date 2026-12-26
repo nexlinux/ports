@@ -1,0 +1,41 @@
+name: gnome-remote-desktop
+version: '51.1'
+source:
+  url: https://download.gnome.org/sources/gnome-remote-desktop/51/gnome-remote-desktop-51.1.tar.xz
+build:
+- meson setup build --prefix=$PREFIX
+- meson compile -C build
+- DESTDIR=$DESTDIR meson install -C build
+depends:
+  build:
+  - meson
+  - glib
+  - gdbus-codegen
+  - glib-utils
+  - pkgconfig
+  - asciidoc
+  - cairo
+  - libdrm
+  - libepoxy
+  - libei
+  - libnotify
+  - libsecret
+  - systemd
+  - krb5
+  - pipewire
+  - tpm2-tss
+  - nv-codec-headers
+  - freerdp
+  - fuse
+  - libva
+  - polkit
+  - vulkan-headers
+  - vulkan-loader
+  - shaderc
+  - spirv-tools
+  - libxkbcommon
+  - fdk-aac
+  - libvncserver
+  runtime:
+  - gnome-remote-desktop
+  - mutter

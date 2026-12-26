@@ -1,0 +1,20 @@
+name: mpv-mpris
+version: '1.3'
+source:
+  url: https://github.com/hoyon/mpv-mpris/archive/refs/tags/1.3.tar.gz
+build:
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR PREFIX=$PREFIX install
+depends:
+  build:
+  - pkgconfig
+  - jq
+  - playerctl
+  - ffmpeg
+  - socat
+  - dbus
+  - xauth
+  - xorg-server
+  - sound-theme-freedesktop
+  - glib
+  - mpv

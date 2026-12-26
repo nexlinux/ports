@@ -1,0 +1,12 @@
+name: gweather-locations
+version: '2026.2'
+source:
+  url: https://download.gnome.org/sources/gweather-locations/2026/gweather-locations-2026.2.tar.xz
+build:
+- meson setup build --prefix=$PREFIX
+- meson compile -C build
+- DESTDIR=$DESTDIR meson install -C build
+depends:
+  build:
+  - pygobject
+  - pkgconfig

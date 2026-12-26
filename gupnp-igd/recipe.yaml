@@ -1,0 +1,21 @@
+name: gupnp-igd
+version: 1.6.0-r1
+source:
+  url: https://download.gnome.org/sources/gupnp-igd/1.6/gupnp-igd-1.6.0.tar.xz
+build:
+- meson setup build --prefix=$PREFIX
+- meson compile -C build
+- DESTDIR=$DESTDIR meson install -C build
+depends:
+  build:
+  - glib-utils
+  - gettext
+  - pkgconfig
+  - gtk-doc
+  - docbook-xml-dtd
+  - glib
+  - gssdp
+  - gupnp
+  - gobject-introspection
+  runtime:
+  - gupnp-igd

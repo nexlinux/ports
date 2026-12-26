@@ -1,0 +1,14 @@
+name: fedi
+version: '0.6'
+source:
+  url: https://codeberg.org/martianh/fedi.el/archive/0.6.tar.gz
+build:
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR PREFIX=$PREFIX install
+depends:
+  build:
+  - emacs-
+  - markdown-mode
+  runtime:
+  - emacs-
+  - markdown-mode

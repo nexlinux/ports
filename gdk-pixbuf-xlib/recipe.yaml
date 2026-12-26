@@ -1,0 +1,19 @@
+name: gdk-pixbuf-xlib
+version: 2.40.2
+source:
+  url: https://download.gnome.org/sources/gdk-pixbuf-xlib/2.40/gdk-pixbuf-xlib-2.40.2.tar.xz
+build:
+- meson setup build --prefix=$PREFIX
+- meson compile -C build
+- DESTDIR=$DESTDIR meson install -C build
+depends:
+  build:
+  - docbook-xml-dtd
+  - gtk-doc
+  - glib
+  - gdk-pixbuf
+  - libX11
+  runtime:
+  - glib
+  - gdk-pixbuf
+  - libX11

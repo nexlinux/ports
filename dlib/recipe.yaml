@@ -1,0 +1,35 @@
+name: dlib
+version: '20.0'
+source:
+  url: https://github.com/davisking/dlib/archive/v20.0.tar.gz
+build:
+- cmake -B build -DCMAKE_INSTALL_PREFIX=$PREFIX
+- cmake --build build -j$(nproc)
+- DESTDIR=$DESTDIR cmake --install build
+depends:
+  build:
+  - pytest
+  - pip
+  - cblas
+  - cudnn
+  - ffmpeg
+  - giflib
+  - libjpeg-turbo
+  - lapack
+  - mkl
+  - libpng
+  - sqlite
+  - libwebp
+  - libX11
+  runtime:
+  - cblas
+  - cudnn
+  - ffmpeg
+  - giflib
+  - libjpeg-turbo
+  - lapack
+  - mkl
+  - libpng
+  - sqlite
+  - libwebp
+  - libX11

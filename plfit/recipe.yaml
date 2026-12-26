@@ -1,0 +1,8 @@
+name: plfit
+version: 1.0.1
+source:
+  url: https://github.com/ntamas/plfit/archive/refs/tags/1.0.1.tar.gz
+build:
+- cmake -B build -DCMAKE_INSTALL_PREFIX=$PREFIX
+- cmake --build build -j$(nproc)
+- DESTDIR=$DESTDIR cmake --install build
