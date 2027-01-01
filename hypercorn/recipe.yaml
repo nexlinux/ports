@@ -1,0 +1,19 @@
+name: hypercorn
+version: 0.18.0
+source:
+  url: https://github.com/pgjones/hypercorn/archive/0.18.0.tar.gz
+build:
+- pip install . --root=$DESTDIR --prefix=$PREFIX
+depends:
+  build:
+  - httpx
+  - trio
+  - h11
+  - h2
+  - priority
+  - wsproto
+  runtime:
+  - h11
+  - h2
+  - priority
+  - wsproto

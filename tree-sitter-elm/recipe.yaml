@@ -1,0 +1,8 @@
+name: tree-sitter-elm
+version: 5.9.4
+source:
+  url: https://github.com/elm-tooling/tree-sitter-elm/archive/refs/tags/v5.9.4.tar.gz
+build:
+- cmake -B build -DCMAKE_INSTALL_PREFIX=$PREFIX
+- cmake --build build -j$(nproc)
+- DESTDIR=$DESTDIR cmake --install build

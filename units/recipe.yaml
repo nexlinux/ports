@@ -1,0 +1,15 @@
+name: units
+version: '2.27'
+source:
+  url: https://ftp.gnu.org/gnu/units/units-2.27.tar.gz
+build:
+- ./configure --prefix=$PREFIX
+- make -j$(nproc)
+- make DESTDIR=$DESTDIR install
+depends:
+  build:
+  - readline
+  - requests
+  runtime:
+  - readline
+  - requests

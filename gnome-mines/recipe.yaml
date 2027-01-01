@@ -1,0 +1,26 @@
+name: gnome-mines
+version: '50.0'
+source:
+  url: https://download.gnome.org/sources/gnome-mines/50/gnome-mines-50.0.tar.xz
+build:
+- meson setup build --prefix=$PREFIX
+- meson compile -C build
+- DESTDIR=$DESTDIR meson install -C build
+depends:
+  build:
+  - appstream
+  - libxml2
+  - itstool
+  - gettext
+  - pkgconfig
+  - librsvg
+  - glib
+  - gtk
+  - libadwaita
+  - libgnome-games-support
+  runtime:
+  - glib
+  - gtk
+  - libadwaita
+  - libgnome-games-support
+  - librsvg

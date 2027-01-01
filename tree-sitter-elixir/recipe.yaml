@@ -1,0 +1,8 @@
+name: tree-sitter-elixir
+version: 0.3.5
+source:
+  url: https://github.com/elixir-lang/tree-sitter-elixir/archive/refs/tags/v0.3.5.tar.gz
+build:
+- cmake -B build -DCMAKE_INSTALL_PREFIX=$PREFIX
+- cmake --build build -j$(nproc)
+- DESTDIR=$DESTDIR cmake --install build
